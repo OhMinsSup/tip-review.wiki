@@ -72,3 +72,23 @@ arrayToTable = function(data, options = {}){
 ```html
 <body></body>
 ```
+
+```javascript
+
+            var setLanguages = function () {
+                api.getLanguages().then(function (languages) {
+                    $('[data-languages]').html(languages.map(function (language) {
+
+
+                        return ('<label for="lang-key-' + language.idx +
+                            '" class="control-label">' + language.title + '</label>' +
+                            '<input type="text" class="form-control" name="langs" id="lang-key-' +
+                            language.idx +
+                            '" data-lang-idx="' + language.idx + '" placeholder="' +
+                            language.title + ' 입력">'
+                        );
+                    }).join(''));
+                    setLanguageValues();
+                });
+            }
+```
