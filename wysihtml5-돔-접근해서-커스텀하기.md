@@ -1,0 +1,1 @@
+[wysihtml](http://embed.plnkr.co/FbwxJMb2uZsH5crQdEW2/)
