@@ -1,3 +1,8 @@
+// twitter libraries
+
+https://developer.twitter.com/en/docs/developer-utilities/twitter-libraries
+https://github.com/ciaranj/node-oauth
+
 ```javascript
     (function(d, s, id) {
       let js,
