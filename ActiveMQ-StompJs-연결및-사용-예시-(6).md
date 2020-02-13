@@ -5,7 +5,8 @@ class ActiveMQClient {
   constructor() {
     this.url = '';
     this.idx = '';
-    
+    this.socketRoomId = '';
+
     this.debug = false;
     this.reconnect = 0;
     this.connecting = false;
@@ -18,7 +19,7 @@ class ActiveMQClient {
     this.activeMQType = 'CONNECTED';
   }
 
-  open(url, idx, debug, activeMQType, callback) {
+  open(url, idx, debug, socketRoomId, activeMQType, callback) {
     if (![url, idx].every(Boolean)) {
       throw new Error('"ActiveMQClient Creational Fail, check to arguments.')
     }
@@ -46,6 +47,7 @@ class ActiveMQClient {
 
     this.url = url;
     this.idx = idx;
+    this.socketRoomId = socketRoomId;
     this.debug = debug || false;
     if (activeMQType) {
       stompOptions.connectHeaders.messageType = activeMQType;
@@ -92,28 +94,9 @@ class ActiveMQClient {
   }
 
   onConnect(frame) {
+    this.reconnect = 0;
     this.connecting = false;
-    console.log("onConnect frame msg =>", frame);
-    const msg = JSON.parse(frame.body);
-    switch (msg.type) {
-      case 'CONNECTED':
-        this.onMessageLogger("CONNECTED", `serialNo: ${msg.serialNo}, response: ${msg.response}`);
-        break;
-      case 'ENTRANCE':
-        this.onMessageLogger("ENTRANCE", `serialNo: ${msg.serialNo}, cardId:${msg.cardId}, response: ${msg.response}`);
-        break;
-      case 'DEVICE_TEST':
-        this.onMessageLogger("DEVICE_TEST", `serialNo: ${msg.serialNo}, cardId:${msg.cardId}`);
-        break;
-      case 'EXAMINE':
-        this.onMessageLogger("EXAMINE", `serialNo: ${msg.serialNo}, cardId:${msg.cardId}`);
-        break;
-      case 'CHEATING':
-        this.onMessageLogger("CHEATING", `serialNo: ${msg.serialNo}, cardId:${msg.cardId}`);
-        break;
-      default:
-        break;  
-    }
+    this.onSubscribe();
   }
 
   onError(frame) {
@@ -137,6 +120,108 @@ class ActiveMQClient {
       console.info(`${status} => ${message}`);
     }
   }
+
+  onSubscribe() {
+    // subscribe 구독 
+    // publish 메세지 전달
+    switch (this.activeMQType) {
+      case "A":
+        this.activeMQClient.subscribe(``, (message) => {
+          this.received = true;
+          this.onRender(message.body);
+        });
+
+        this.activeMQClient.publish({
+          destination: '',
+          body: JSON.stringify({
+            type: this.activeMQType,
+            serialNo: this.idx,
+          }),
+        });
+        break;
+      case "B":
+        this.activeMQClient.subscribe(``, (message) => {
+          this.received = true;
+          this.onRender(message.body);
+        });
+
+        this.activeMQClient.publish({
+          destination: '',
+          body: JSON.stringify({
+            type: this.activeMQType,
+            serialNo: this.idx,
+          }),
+        });
+        break;
+      case "C":
+        this.activeMQClient.subscribe(``, (message) => {
+          this.received = true;
+          this.onRender(message.body);
+        });  
+
+        this.activeMQClient.publish({
+          destination: '',
+          body: JSON.stringify({
+            type: this.activeMQType,
+            serialNo: this.idx,
+          }),
+        });
+        break;
+      default:
+        this.activeMQClient.subscribe(``, (message) => {
+          this.received = true;
+          this.onRender(message.body);
+        });  
+
+        this.activeMQClient.publish({
+          destination: '',
+          body: JSON.stringify({
+            type: this.activeMQType,
+            socketRoomId: this.socketRoomId,
+            concertGateIdx: this.idx,
+          }),
+        });
+        break;
+    }
+  }
+
+  onRender(message) {
+    const msg = JSON.parse(message);
+    switch (msg.type) {
+      case 'CONNECTED':
+        this.onMessageLogger("CONNECTED", `serialNo: ${msg.serialNo}, response: ${msg.response}`);
+        this.onARender(message);
+        break;
+      case 'ENTRANCE':
+        this.onMessageLogger("ENTRANCE", `serialNo: ${msg.serialNo}, cardId:${msg.cardId}, response: ${msg.response}`);
+        this.onBRender(message);
+        break;
+      case 'DEVICE_TEST':
+        this.onMessageLogger("DEVICE_TEST", `serialNo: ${msg.serialNo}, cardId:${msg.cardId}`);
+        this.onCRender(message);
+        break;
+      case 'EXAMINE':
+        this.onMessageLogger("EXAMINE", `serialNo: ${msg.serialNo}, cardId:${msg.cardId}`);
+        this.onDRender(message);
+        break;
+      case 'CHEATING':
+        this.onMessageLogger("CHEATING", `serialNo: ${msg.serialNo}, cardId:${msg.cardId}`);
+        this.onERender(message);
+        break;
+      default:
+        break;  
+    }
+  }
+
+  onARender(message) {}
+
+  onBRender(message) {}
+
+  onCRender(message) {}
+
+  onDRender(message) {}
+
+  onERender(message) {}
 }
 
 export default ActiveMQClient;
