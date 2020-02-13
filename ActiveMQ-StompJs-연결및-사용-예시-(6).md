@@ -188,24 +188,24 @@ class ActiveMQClient {
   onRender(message) {
     const msg = JSON.parse(message);
     switch (msg.type) {
-      case 'CONNECTED':
-        this.onMessageLogger("CONNECTED", `serialNo: ${msg.serialNo}, response: ${msg.response}`);
+      case 'A':
+        this.onMessageLogger(...msg);
         this.onARender(message);
         break;
-      case 'ENTRANCE':
-        this.onMessageLogger("ENTRANCE", `serialNo: ${msg.serialNo}, cardId:${msg.cardId}, response: ${msg.response}`);
+      case 'B':
+        this.onMessageLogger(...msg);
         this.onBRender(message);
         break;
-      case 'DEVICE_TEST':
-        this.onMessageLogger("DEVICE_TEST", `serialNo: ${msg.serialNo}, cardId:${msg.cardId}`);
+      case 'C':
+        this.onMessageLogger(...msg);
         this.onCRender(message);
         break;
-      case 'EXAMINE':
-        this.onMessageLogger("EXAMINE", `serialNo: ${msg.serialNo}, cardId:${msg.cardId}`);
+      case 'D':
+        this.onMessageLogger(...msg);
         this.onDRender(message);
         break;
-      case 'CHEATING':
-        this.onMessageLogger("CHEATING", `serialNo: ${msg.serialNo}, cardId:${msg.cardId}`);
+      case 'F':
+        this.onMessageLogger(...msg);
         this.onERender(message);
         break;
       default:
