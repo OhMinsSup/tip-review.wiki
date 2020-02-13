@@ -1,3 +1,4 @@
+```javascript
 /**
  * ActiveMQ module
  */
@@ -90,3 +91,4 @@ export default class ActiveMQ {
     console.log('ActiveMQ Error: ' + frame.headers['message'])
   }
 }
+```
