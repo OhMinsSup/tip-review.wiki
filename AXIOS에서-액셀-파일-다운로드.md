@@ -1,5 +1,5 @@
 ```javascript
-//GET
+//GET (1)
 downCsList(){                
     axios({
         method: 'GET',
@@ -15,6 +15,22 @@ downCsList(){
         link.click();
     })                                
 }
+
+//GET (2)
+axios.get(url, {
+    responseType: 'arraybuffer'
+}).then(function (response) {
+    var blob = new Blob([response.data], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+    var blobURL = window.URL.createObjectURL(blob);
+    var tempLink = document.createElement('a');
+    tempLink.style.display = 'none';
+    tempLink.href = blobURL;
+    tempLink.setAttribute('download', 'test.xlsx');
+    document.body.appendChild(tempLink);
+    tempLink.click();
+    document.body.removeChild(tempLink);
+    window.URL.revokeObjectURL(blobURL);
+})
 ```
 
 ```javascript
