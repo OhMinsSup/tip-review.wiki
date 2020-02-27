@@ -1,1 +1,109 @@
-ㄴㅇㄴ
+## Context API
+
+컨텍스트 API는 components가 데이터, 함수, 이벤트등 많은 내용의 props 전달하지 않고 서로 대화 할 수 있는 메커니즘을 제공합니다.
+즉, 컨텍스트 api를 사용하면 props로 일일이 값을 전달하지 않고 컴포넌트에 전체 값을 전달 할 수 있다.
+
+컨텍스트 API에는 setContext와 getContext의 두개의 함수가 있습니다.
+
+> 컴포넌트가 setContext (key, context)를 호출하면 모든 하위 컴포넌트가 const context = getContext (key)를 사용하여 컨텍스트를 검색 할 수 있습니다.
+
+```html
+<!-- App.svelte -->
+<script>
+  import Map from "./Map.svelte";
+  import MapMarker from "./MapMarker.svelte";
+</script>
+
+<map lat="{35}" lon="{-84}" zoom="{3.5}">
+  <MapMarker lat="{37.8225}" lon="{-122.0024}" label="Svelte Body Shaping" />
+  <MapMarker
+    lat="{33.8981}"
+    lon="{-118.4169}"
+    label="Svelte Barbershop & Essentials"
+  />
+  <MapMarker lat="{29.7230}" lon="{-95.4189}" label="Svelte Waxing Studio" />
+  <MapMarker
+    lat="{28.3378}"
+    lon="{-81.3966}"
+    label="Svelte 30 Nutritional Consultants"
+  />
+  <MapMarker lat="{40.6483}" lon="{-74.0237}" label="Svelte Brands LLC" />
+  <MapMarker lat="{40.6986}" lon="{-74.4100}" label="Svelte Medical Systems" />
+</map>
+```
+
+```html
+<!-- Map svelte -->
+<script>
+  import { onMount, setContext } from "svelte";
+  import { mapbox, key } from "./mapbox.js";
+
+  setContext(key, {
+    getMap: () => map
+  });
+
+  export let lat;
+  export let lon;
+  export let zoom;
+
+  let container;
+  let map;
+
+  onMount(() => {
+    const link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = "https://unpkg.com/mapbox-gl/dist/mapbox-gl.css";
+
+    link.onload = () => {
+      map = new mapbox.Map({
+        container,
+        style: "mapbox://styles/mapbox/streets-v9",
+        center: [lon, lat],
+        zoom
+      });
+    };
+
+    document.head.appendChild(link);
+
+    return () => {
+      map.remove();
+      link.parentNode.removeChild(link);
+    };
+  });
+</script>
+
+<style>
+  div {
+    width: 100%;
+    height: 100%;
+  }
+</style>
+
+<div bind:this="{container}">
+  {#if map}
+  <slot></slot>
+  {/if}
+</div>
+```
+
+```html
+<!-- MapMarker.svelte -->
+<script>
+  import { getContext } from "svelte";
+  import { mapbox, key } from "./mapbox.js";
+
+  const { getMap } = getContext(key);
+  const map = getMap();
+
+  export let lat;
+  export let lon;
+  export let label;
+
+  const popup = new mapbox.Popup({ offset: 25 }).setText(label);
+
+  const marker = new mapbox.Marker()
+    .setLngLat([lon, lat])
+    .setPopup(popup)
+    .addTo(map);
+</script>
+```
