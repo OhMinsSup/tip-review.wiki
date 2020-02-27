@@ -7,10 +7,11 @@
 
 > 컴포넌트가 setContext (key, context)를 호출하면 모든 하위 컴포넌트가 const context = getContext (key)를 사용하여 컨텍스트를 검색 할 수 있습니다.
 
+
 1. setContext
 임의의 컨텍스트 오브젝트를 현재 컴포넌트 및 지정된 키와 연관시킵니다. 그런 다음 getContext를 사용하여 components의 하위 compoentns가 컨텍스트를 사용할 수 있습니다.
 
-2 getContext
+2. getContext
 지정된 키를 사용하여 가장 가까운 상위 components에 속하는 컨텍스트를 검색합니다. 구성 요소 초기화 중에 호출해야합니다
 
 ```html
