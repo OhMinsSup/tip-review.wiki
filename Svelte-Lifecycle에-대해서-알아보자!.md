@@ -115,7 +115,7 @@ tick은 언제든지 호출할 수 있습니다. 컴포넌트(다른 컴포넌�
   }
   async function shuffleSize() {
     w = getRandomSize();
-		await tick();
+    await tick();
     boxWidth = document.querySelector('.box').getBoundingClientRect().width;
   }
 </script>
