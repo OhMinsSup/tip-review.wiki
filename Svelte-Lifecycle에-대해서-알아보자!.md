@@ -87,3 +87,12 @@ export function onInterval(callback, milliseconds) {
 </script>
 ```
 
+#### 3. beforeUpdate & afterUpdate
+
+beforeUpdate 함수는 DOM이 업데이트되기 직전에 발생하도록 작업을 예약합니다. afterUpdate는 대응되는 것으로 DOM이 데이터와 동기화되면 코드를 실행하는 데 사용됩니다.
+
+> 컴포넌트가 마운트되기 전에 beforeUpdate가 먼저 실행되므로 속성을 읽기 전에 div가 있는지 확인해야합니다.
+
+[Svelte 예제](https://svelte.dev/tutorial/update)
+
+위 사이트가 정말 명확하게 이 함수들이 언제 사용해야하는지 알려줍니다.
