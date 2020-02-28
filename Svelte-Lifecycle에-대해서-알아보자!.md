@@ -48,3 +48,42 @@ onDestroy를 제외하고 SSR 중에 생명주기 기능이 실행되지 않으�
 위에 적힌 내용이 처음에는 이해가 안됬는데 잘 생각을 해보면 답을 알 수 있다. 먼저 서버 사이드 렌더링이 아닌 상황에서 컴포넌트를 렌더링을 할 경우 먼저 컴포넌트가 그려지고 onMount
 함수가 실행되고, 그 다음에 컴포넌트에서 해당 변화를 캐치해서 값을 바인딩을 합니다. 그러다보니 데이터가 지연로딩이 발생하는데, 서버 사이드 렌더링시에는 생명주기 함수가 onDestory
 밖에 없기 때문에 위에서 설명한 절차대로 돔이 그려지지 않고 바로 그려지기 때문에 지연로딩을 피할 수 있다. 의미인것 같다.
+
+#### 2. onDestory
+
+컴포넌트가 파괴될 때 생명주기 함수 onDestroy를 사용해야합니다. onDestory로 컴포넌트가 파괴될 때 더이상 관련없는 데이터들을 정리하면 메모리 누수가 방지될 수 있습니다.
+
+```html
+<script>
+  import { onDestory } from "svelte";
+
+  let seconds = 0;
+  const interval = setInterval(() => (seconds += 1), 1000);
+
+  onDestroy(() => clearInterval(interval));
+</script>
+```
+
+또한 onDestory 함수를 무조선 컴포넌트에서 호출 할 필요없이 모듈로써 관리하면서 호출해도 됩니다. 이건 정말 놀라운 기능인것 같습니다.
+
+```javascript
+import { onDestroy } from "svelte";
+
+export function onInterval(callback, milliseconds) {
+  const interval = setInterval(callback, milliseconds);
+
+  onDestroy(() => {
+    clearInterval(interval);
+  });
+}
+```
+
+```html
+<script>
+  import { onInterval } from "./utils.js";
+
+  let seconds = 0;
+  onInterval(() => (seconds += 1), 1000);
+</script>
+```
+
