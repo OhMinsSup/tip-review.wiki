@@ -96,3 +96,42 @@ beforeUpdate 함수는 DOM이 업데이트되기 직전에 발생하도록 작�
 [Svelte 예제](https://svelte.dev/tutorial/update)
 
 위 사이트가 정말 명확하게 이 함수들이 언제 사용해야하는지 알려줍니다.
+
+#### 4. tick
+
+tick은 언제든지 호출할 수 있습니다. 컴포넌트(다른 컴포넌트를 포함)의 상태 변경이 DOM에 적용되면 바로 Promise(resolve) 객체를 반환합니다.
+
+> Promise로 랩핑된 nextTick?!
+
+```html
+<script>
+  import { tick } from 'svelte';
+
+  let w = 100;
+  let boxWidth = 100;
+
+  function getRandomSize() {
+    return parseInt(Math.random() * (500 - 100) + 100);
+  }
+  async function shuffleSize() {
+    w = getRandomSize();
+		await tick();
+    boxWidth = document.querySelector('.box').getBoundingClientRect().width;
+  }
+</script>
+
+<h2>Random W: {w}</h2>
+<h2>Box Size: {boxWidth}</h2>
+<div on:click={shuffleSize}
+     style="width: {w}px;"
+     class="box"></div>
+
+<style>
+  .box {
+    height: 100px;
+    background: tomato;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+</style>
+```
