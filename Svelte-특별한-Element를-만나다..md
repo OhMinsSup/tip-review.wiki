@@ -79,3 +79,30 @@ Svelt는 다양한 내장 요소를 제공합니다.
 </ul>
 {/if}
 ```
+
+#### 2. svelte:component
+
+구성 요소는 svelte:component를 사용하여 범주를 모두 변경할 수 있습니다.
+```html
+<script>
+	import RedThing from './RedThing.svelte';
+	import GreenThing from './GreenThing.svelte';
+	import BlueThing from './BlueThing.svelte';
+
+	const options = [
+		{ color: 'red',   component: RedThing   },
+		{ color: 'green', component: GreenThing },
+		{ color: 'blue',  component: BlueThing  },
+	];
+
+	let selected = options[0];
+</script>
+
+<select bind:value={selected}>
+	{#each options as option}
+		<option value={option}>{option.color}</option>
+	{/each}
+</select>
+
+<svelte:component this={selected.component}/>
+```
