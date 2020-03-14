@@ -1,4 +1,4 @@
-'''javascript
+```javascript
 <div id="map" style="width:320px;height:220px;"> 
     //카카오지도 불러오기, 크기는 본인 자유
     <script>
@@ -48,4 +48,4 @@
 };
 
 </script>
-'''
+```
