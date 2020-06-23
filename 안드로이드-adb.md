@@ -36,6 +36,7 @@ reload .bash_profile
 source .bash_profile
 $adb -version   
 ```
+// react native = "android-dev": "adb reverse tcp:8081 tcp:8081 && react-native run-android",
 
 Android Debug Bridge version 1.0.32
 참고 URL
