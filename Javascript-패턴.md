@@ -1,0 +1,1 @@
+https://seunghun-kim.gitbooks.io/learning-javascript-design-patterns/content/09.javascript-design-patterns/the-observer-pattern.html
