@@ -75,3 +75,5 @@ NVM 에서 확인할 수 있습니다.
 
 $ nvm alias default system
 default -> system
+
+https://hyeok999.github.io/2020/06/02/NVM/
